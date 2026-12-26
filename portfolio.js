@@ -1,6 +1,31 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => document.querySelectorAll(selector)
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+const postTrack = $('#featured-posts')
+const postControls = $('.posts-controls')
+const postButtons = [...all('[data-post-step]')]
+
+function syncPostControls() {
+  const end = postTrack.scrollWidth - postTrack.clientWidth
+  postButtons[0].disabled = postTrack.scrollLeft <= 1
+  postButtons[1].disabled = postTrack.scrollLeft >= end - 1
+}
+
+postButtons.forEach(button => {
+  button.onclick = () => {
+    const [firstPost, secondPost] = postTrack.children
+    const step = secondPost.offsetLeft - firstPost.offsetLeft
+    postTrack.scrollBy({
+      left: Number(button.dataset.postStep) * step,
+      behavior: motion.matches ? 'smooth' : 'instant'
+    })
+  }
+})
+postControls.hidden = false
+postTrack.addEventListener('scroll', syncPostControls, {passive:true})
+new ResizeObserver(syncPostControls).observe(postTrack)
+syncPostControls()
+
 const menu = $('#menu')
 function toggle(open) {
   $('#links').classList.toggle('open', open)

@@ -6,7 +6,7 @@ a,button{color:inherit;text-decoration:none;cursor:pointer}
 button,textarea{background:none;border:none;font:inherit}
 a:hover,button:hover,small,h1 span,article b,article a,#contact a,svg{color:var(--lime)}
 header{position:sticky;top:0;background:#0b0d0cea;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:5}
-nav,nav div,.buttons,footer,dialog div,.brand,.status,.marquee,.marquee div,.marquee span,.tags{display:flex;align-items:center}
+nav,nav div,.buttons,footer,dialog div,.brand,.status,.marquee,.marquee div,.tags{display:flex;align-items:center}
 nav,footer,dialog div{justify-content:space-between}
 nav{height:76px;font-size:14px}
 nav div{gap:34px;color:#c9cec5}
@@ -43,17 +43,25 @@ small,.label,.status{font:600 12px/1.5 Consolas,monospace;letter-spacing:.11em;t
 .card:hover{border-color:#7c9548;transform:translateY(-3px)}
 #achievement{display:grid;grid-template-columns:auto 2fr 1fr 1fr auto;gap:24px;align-items:center;padding:28px 36px;color:white;border-color:#414d31}
 .achievement-links{font-size:14px;font-weight:bold;color:var(--lime)}
-.achievement-links a:hover{text-decoration:underline}
+.achievement-links:hover{text-decoration:underline}
+.achievement-photo{grid-column:1/-1;width:min(100%,840px);margin:0 auto}
+.achievement-photo img{display:block;width:100%;height:auto;border-radius:12px}
+.achievement-photo figcaption{padding-top:10px;color:var(--soft);font-size:14px;text-align:center}
 .rank,.metrics{font-size:clamp(32px,4vw,52px);letter-spacing:-.055em;color:var(--lime);font-weight:bold;line-height:1.15}
 .rank p,.metrics p,#achievement p{font-size:15px;letter-spacing:normal;font-weight:400;margin-top:5px;line-height:1.4}
 .metrics,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .metrics div{border-left:1px solid #41473c;padding-left:20px}
 .label{margin:58px 0 20px;color:var(--soft)}
 .marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 6% 94%,transparent)}
-.marquee div{flex:none;animation:slide 36s linear infinite}
+.marquee div{flex:none;gap:14px;padding-right:14px;animation:slide 36s linear infinite}
 .marquee:hover div{animation-play-state:paused}
-.marquee span{font-size:26px;letter-spacing:-1px;font-weight:bold;color:#d3d6cf}
-.marquee span:after{content:"✳";font-size:18px;color:var(--lime);margin:0 35px}
+.project-logo{display:grid;place-items:center;width:154px;height:74px;padding:14px 20px;border:1px solid var(--line);border-radius:12px;background:#131614}
+.project-logo img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.project-logo-light{background:#f5f5f0}
+.market-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center;padding:32px;border:1px solid #414d31;border-radius:18px;background:#131614}
+.market-intro h2{font-size:clamp(29px,4vw,44px);margin:8px 0 13px}
+.market-intro .primary{justify-self:start}
+.work-studies{margin:34px 0 18px}
 .grid{grid-template-columns:repeat(2,1fr)}
 .grid article div{padding:24px}
 .event-recap{grid-column:1/-1}
@@ -70,8 +78,12 @@ video{max-width:800px;background:black;border-radius:16px;object-fit:contain}
 .timeline h3{margin-top:0}
 .timeline p{margin-top:7px}
 .tags span{padding:6px 14px;border-radius:20px;background:#1c211a;color:#d4deca;font-size:14px}
-.posts{align-items:start}
-.post-preview{min-width:0}
+.posts-header{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:10px 0 26px}
+.posts-header h2{margin:0}
+.posts-controls:not([hidden]){display:flex;gap:8px}
+.posts-controls button:disabled{opacity:.45;cursor:default}
+.posts{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px)/2);align-items:start;gap:20px;overflow-x:auto;padding:4px 0 14px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.post-preview{min-width:0;scroll-snap-align:start}
 .post-preview blockquote{margin:0;padding:16px 0}
 .post-preview iframe{max-width:100%}
 textarea{padding:20px}
@@ -94,15 +106,19 @@ nav{height:64px}#menu{display:block;padding-right:0}nav .outline{margin-left:aut
 #about{display:block;padding:50px 0 40px}.portrait{position:absolute;right:0;top:26px;width:24%;max-width:128px}.portrait small{display:none}.orbit{width:95%}.orbit img{border-width:2px}
 h1{font-size:13.6vw;max-width:75%;margin:20px 0}#about h2{max-width:95%}.intro p{font-size:16px}
 #achievement{grid-template-columns:1fr 1fr;padding:22px;gap:16px}#achievement svg{display:none}
+.market-intro{grid-template-columns:1fr;padding:22px;gap:20px}
+.posts{grid-auto-columns:100%}
 .achievement-title,.achievement-links{grid-column:1/-1}
 .metrics{grid-template-columns:1fr 1fr;gap:26px 12px}.metrics div{padding-left:12px}
 .grid,.timeline article{grid-template-columns:1fr}.timeline small{margin-bottom:8px}
 section{padding:48px 0}.buttons a{padding:12px 13px;font-size:13px}.buttons{gap:8px}.status{font-size:10px}.grid article div{padding:18px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.marquee{overflow:auto;mask-image:none}.marquee div+div{display:none}}
+@media(prefers-reduced-motion:reduce){
+*,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.marquee{mask-image:none}
+.marquee div{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));padding:0}
+.marquee div+div{display:none}
+.project-logo{width:100%}
+}
 
-.marquee span:nth-child(1){letter-spacing:-1.7px;font-weight:900}
-.marquee span:nth-child(2),.marquee span:nth-child(7){font-family:Consolas,monospace}
-.marquee span:nth-child(3),.marquee span:nth-child(8){font-weight:900;font-style:italic}
-.marquee span:nth-child(5),.marquee span:nth-child(6){font-family:Georgia,serif;font-size:30px}
 @media(max-width:350px){.buttons a{padding:11px 8px}.brand{font-size:20px}nav .outline{padding:8px 11px}}
