@@ -73,20 +73,3 @@ if(motion.matches) {
     el.onpointerleave = () => el.style.removeProperty('--x')
   })
 }
-const previews = $('#posts details')
-previews.ontoggle = () => {
-  if (!previews.open || $('.embeds').childElementCount) return
-  all('.posts a').forEach(link => {
-    const post = document.createElement('blockquote')
-    post.className = 'twitter-tweet'
-    post.dataset.theme = 'dark'
-    post.dataset.dnt = 'true'
-    const source = link.cloneNode(true)
-    source.href = source.href.replace('https://x.com/', 'https://twitter.com/')
-    post.append(source)
-    $('.embeds').append(post)
-  })
-  const script = document.createElement('script')
-  script.src = 'https://platform.twitter.com/widgets.js'
-  document.body.append(script)
-}
