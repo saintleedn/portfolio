@@ -1,6 +1,61 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => document.querySelectorAll(selector)
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+const depthScenes = [...all('[data-scroll-depth]')]
+let depthFramePending = false
+
+function updateScrollDepth() {
+  depthFramePending = false
+  const viewport = document.documentElement.clientHeight
+  const strength = motion.matches ? 1 : 0.62
+  const positions = depthScenes.map(scene => {
+    const bounds = scene.getBoundingClientRect()
+    const center = bounds.top + bounds.height / 2
+    return Math.max(-1, Math.min(1, (center - viewport * 0.48) / (viewport * 0.55)))
+  })
+  depthScenes.forEach((scene, index) => {
+    const depth = positions[index] * strength
+    const direction = index === 2 ? -1 : 1
+    scene.style.setProperty('--scroll-turn', (depth * 24 * direction).toFixed(2) + 'deg')
+    scene.style.setProperty('--scroll-tip', (depth * -17).toFixed(2) + 'deg')
+    scene.style.setProperty('--scroll-shift', (depth * -52).toFixed(2) + 'px')
+  })
+}
+
+function scheduleScrollDepth() {
+  if (depthFramePending) return
+  depthFramePending = true
+  requestAnimationFrame(updateScrollDepth)
+}
+
+addEventListener('scroll', scheduleScrollDepth, { passive: true })
+addEventListener('resize', scheduleScrollDepth)
+motion.addEventListener('change', scheduleScrollDepth)
+scheduleScrollDepth()
+
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)')
+
+function addPointerDepth(surface, layer) {
+  surface.addEventListener('pointermove', event => {
+    if (!motion.matches || !finePointer.matches || event.pointerType !== 'mouse') return
+    const bounds = surface.getBoundingClientRect()
+    const x = event.clientX - bounds.left
+    const y = event.clientY - bounds.top
+    layer.style.setProperty('--tilt-x', (0.5 - y / bounds.height) * 8 + 'deg')
+    layer.style.setProperty('--tilt-y', (x / bounds.width - 0.5) * 8 + 'deg')
+    layer.style.setProperty('--x', x + 'px')
+    layer.style.setProperty('--y', y + 'px')
+  })
+  surface.addEventListener('pointerleave', () => {
+    for (const property of ['--tilt-x', '--tilt-y', '--x', '--y']) {
+      layer.style.removeProperty(property)
+    }
+  })
+}
+
+addPointerDepth($('.portrait'), $('.orbit'))
+all('#work .card, #events .card').forEach(card => addPointerDepth(card, card))
+
 const postTrack = $('#featured-posts')
 const postControls = $('.posts-controls')
 const postButtons = [...all('[data-post-step]')]
@@ -89,12 +144,4 @@ if(motion.matches) {
   progress()
   addEventListener('scroll', progress, {passive:true})
   addEventListener('resize', progress)
-  all('.card').forEach(el => {
-    el.onpointermove = e => {
-      const box = el.getBoundingClientRect()
-      el.style.setProperty('--x',e.clientX-box.left+'px')
-      el.style.setProperty('--y',e.clientY-box.top+'px')
-    }
-    el.onpointerleave = () => el.style.removeProperty('--x')
-  })
 }

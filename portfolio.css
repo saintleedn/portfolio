@@ -1,12 +1,12 @@
 *{box-sizing:border-box}
 :root{--lime:#c8f55a;--line:#2c302b;--soft:#afb4ac;scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:dark}
-body{margin:0;background:#0b0d0c;color:#f6f7f3;font:16px/1.55 Arial,sans-serif}
+body{margin:0;overflow-x:clip;background:#0b0d0c;color:#f6f7f3;font:16px/1.55 Arial,sans-serif}
 main,nav,footer{width:min(1080px,90%);margin:auto}
 a,button{color:inherit;text-decoration:none;cursor:pointer}
 button,textarea{background:none;border:none;font:inherit}
 a:hover,button:hover,small,h1 span,article b,article a,#contact a,svg{color:var(--lime)}
 header{position:sticky;top:0;background:#0b0d0cea;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:5}
-nav,nav div,.buttons,footer,dialog div,.brand,.status,.marquee,.marquee div,.tags{display:flex;align-items:center}
+nav,nav div,.buttons,footer,dialog div,.brand,.status,.tags{display:flex;align-items:center}
 nav,footer,dialog div{justify-content:space-between}
 nav{height:76px;font-size:14px}
 nav div{gap:34px;color:#c9cec5}
@@ -34,9 +34,10 @@ small,.label,.status{font:600 12px/1.5 Consolas,monospace;letter-spacing:.11em;t
 .intro p{max-width:510px;font-size:17px;line-height:1.65}
 .buttons,.tags{gap:12px;flex-wrap:wrap;margin-top:28px}
 .portrait{position:relative;display:grid;place-items:center;aspect-ratio:1;background:radial-gradient(#becda33c 1px,transparent 1px) center/16px 16px;animation:rise .9s ease-out}
-.orbit{width:82%;aspect-ratio:1;border:1px dashed #c8f55a77;border-radius:50%;display:grid;place-items:center;position:relative}
+.orbit{width:82%;aspect-ratio:1;border:1px dashed #c8f55a77;border-radius:50%;display:grid;place-items:center;position:relative;transform-style:preserve-3d;transform:perspective(650px) translateY(calc(var(--scroll-shift,0px) * .42)) rotateX(calc(var(--scroll-tip,0deg) + var(--tilt-x,0deg))) rotateY(calc(var(--scroll-turn,0deg) + var(--tilt-y,0deg)))}
 .orbit:before{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid transparent;border-top-color:var(--lime);border-bottom-color:var(--lime);animation:spin 22s linear infinite}
-.orbit img{width:89%;border-radius:50%;box-shadow:0 0 54px #b9f54029;border:5px solid #161a13}
+.orbit img{width:89%;border-radius:50%;box-shadow:0 0 54px #b9f54029;border:5px solid #161a13;transform:translateZ(18px)}
+.orbital-ring{position:absolute;inset:-3%;z-index:2;border:1px solid transparent;border-left-color:#c8f55a9c;border-right-color:#c8f55a9c;border-radius:50%;box-shadow:0 0 12px #c8f55a18;transform:translateZ(30px) rotateX(54deg) rotateZ(-24deg);pointer-events:none}
 .portrait small{position:absolute;bottom:10%;padding:8px 17px;border-radius:30px;background:#11150f;border:1px solid #475337;color:white}
 .card,textarea{background:#131614;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .card{background:radial-gradient(410px circle at var(--x,-500px) var(--y,0px),#c8f55a14,transparent),#131614;transition:transform .3s,border-color .3s}
@@ -51,17 +52,26 @@ small,.label,.status{font:600 12px/1.5 Consolas,monospace;letter-spacing:.11em;t
 .rank p,.metrics p,#achievement p{font-size:15px;letter-spacing:normal;font-weight:400;margin-top:5px;line-height:1.4}
 .metrics,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .metrics div{border-left:1px solid #41473c;padding-left:20px}
-.label{margin:58px 0 20px;color:var(--soft)}
-.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 6% 94%,transparent)}
-.marquee div{flex:none;gap:14px;padding-right:14px;animation:slide 36s linear infinite}
-.marquee:hover div{animation-play-state:paused}
-.project-logo{display:grid;place-items:center;width:154px;height:74px;padding:14px 20px;border:1px solid var(--line);border-radius:12px;background:#131614}
-.project-logo img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
-.project-logo-light{background:#f5f5f0}
+.ecosystem-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:54px 0 16px}
+.label{color:var(--soft)}
+.marquee{display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 5% 95%,transparent)}
+.marquee:focus-visible{outline:1px solid var(--lime);outline-offset:4px;mask-image:none}
+.logo-track{display:flex;flex:none;gap:12px;padding-right:12px;animation:slide 26s linear infinite}
+.marquee:focus .logo-track{animation-play-state:paused}
+@media(hover:hover){.marquee:hover .logo-track{animation-play-state:paused}}
+.project-logo{height:72px;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#131614;color:#f6f7f3}
+.project-logo{width:144px}
+.project-logo img{display:block;width:90px;height:34px;object-fit:contain}
+.project-logo-light-wordmark img{width:98px;filter:brightness(0) invert(.96)}
+.project-logo-symbol{font-size:13px;font-weight:700;white-space:nowrap}
+.project-logo-symbol img{width:32px;height:32px}
+.project-logo-symbol img[src$="ego-dao.png"]{mix-blend-mode:screen}
 .market-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center;padding:32px;border:1px solid #414d31;border-radius:18px;background:#131614}
 .market-intro h2{font-size:clamp(29px,4vw,44px);margin:8px 0 13px}
 .market-intro .primary{justify-self:start}
 .work-studies{margin:34px 0 18px}
+.case-image{position:relative;display:block;margin:0;overflow:hidden;aspect-ratio:16/9;background:#171d15}
+.case-image img{height:100%;transform:perspective(760px) translateY(calc(var(--scroll-shift,0px) * .30)) rotateX(var(--scroll-tip,0deg)) rotateY(calc(var(--scroll-turn,0deg) * .62)) scale(1.16)}
 .grid{grid-template-columns:repeat(2,1fr)}
 .grid article div{padding:24px}
 .event-recap{grid-column:1/-1}
@@ -101,6 +111,12 @@ body:has(dialog[open]){overflow:hidden}
 @keyframes slide{to{transform:translateX(-100%)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes light{to{background-position:100% 100%}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+.card{transition:transform .28s ease-out,border-color .25s}
+.card:hover{transform:perspective(850px) translateY(-4px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+.card img{transition:scale .36s ease-out}
+.card:hover img{scale:1.025}
+}
 @media(max-width:780px){
 nav{height:64px}#menu{display:block;padding-right:0}nav .outline{margin-left:auto}#links{display:none;position:absolute;top:64px;background:#111510;width:100%;left:0;padding:22px;gap:22px;flex-direction:column}#links.open{display:flex}
 #about{display:block;padding:50px 0 40px}.portrait{position:absolute;right:0;top:26px;width:24%;max-width:128px}.portrait small{display:none}.orbit{width:95%}.orbit img{border-width:2px}
@@ -114,11 +130,9 @@ h1{font-size:13.6vw;max-width:75%;margin:20px 0}#about h2{max-width:95%}.intro p
 section{padding:48px 0}.buttons a{padding:12px 13px;font-size:13px}.buttons{gap:8px}.status{font-size:10px}.grid article div{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){
-*,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-.marquee{mask-image:none}
-.marquee div{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));padding:0}
-.marquee div+div{display:none}
-.project-logo{width:100%}
+*:not(.logo-track),*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.card:hover{transform:none}
+.logo-track{animation-duration:36s}
 }
 
 @media(max-width:350px){.buttons a{padding:11px 8px}.brand{font-size:20px}nav .outline{padding:8px 11px}}

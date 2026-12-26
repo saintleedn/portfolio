@@ -5,7 +5,7 @@
 <meta name="description" content="Explore Saint Lee’s Web3 research, ambassador work for Zerion and Portaldot, and community events across Vietnam. Open to work in 2027.">
 <meta property="og:title" content="Saint Lee | Web3 Portfolio"><meta property="og:type" content="website">
 <meta property="og:description" content="Web3 research, content and community events in Vietnam since 2021.">
-<link rel="icon" href="media/icon.png"><link rel="stylesheet" href="portfolio.css?v=20261226"><script defer src="portfolio.js?v=20261226"></script>
+<link rel="icon" href="media/icon.png"><link rel="stylesheet" href="portfolio.css?v=scroll-depth"><script defer src="portfolio.js?v=scroll-depth"></script>
 </head><body>
 <header><nav><a class="brand" href="#about"><i></i>saintlee</a>
 <div id="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#events">Events</a><a href="#posts">Posts</a></div>
@@ -16,8 +16,14 @@
 <h1>Saint Lee<span>.</span></h1>
 <h2>Web3 researcher &amp; community builder</h2>
 <p>I turn complex protocols into practical guides and bring Vietnam’s Web3 community together. Currently an ambassador for Zerion and Portaldot.</p>
-<div class="buttons"><a class="primary" href="#work">Explore my work ↓</a><a class="outline" download href="Saint-Lee-CV.pdf">Download CV ⇩</a></div></div>
-<div class="portrait"><div class="orbit"><img src="saintlee avt.jpg" alt="Saint Lee’s red armored avatar" fetchpriority="high"></div><small>Da Nang, Vietnam</small></div>
+<div class="buttons"><a class="primary" href="#work">Explore my work ↓</a></div></div>
+<div class="portrait" data-scroll-depth>
+  <div class="orbit">
+    <span class="orbital-ring" aria-hidden="true"></span>
+    <img src="saintlee avt.jpg" alt="Saint Lee’s red armored avatar" fetchpriority="high">
+  </div>
+  <small>Da Nang, Vietnam</small>
+</div>
 </section>
 <article id="achievement" class="card" aria-labelledby="achievement-title">
   <svg width="40" height="40" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 4h16v6c0 14-16 14-16 0zM8 7H3q0 10 7 9M24 7h5q0 10-7 9M16 20v7M9 28h14"/></svg>
@@ -32,22 +38,27 @@
 </article>
 <section id="impact"><h2>Impact in numbers</h2>
 <div class="metrics"><div><strong data-n="5">5</strong>+<p>Years in Web3</p></div><div><strong data-n="5">5</strong><p>Ambassador roles in 2026</p></div><div><strong data-n="5">5</strong><p>Events hosted</p></div><div><strong data-n="3">3</strong><p>Cities in Vietnam</p></div></div>
-<h3 class="label">Ecosystems I’ve worked with</h3>
-<div class="marquee"><div><span class="project-logo"><img src="media/logos/zerion.svg" alt="Zerion" loading="lazy" decoding="async"></span>
-<span class="project-logo"><img src="media/logos/portaldot.png" alt="Portaldot" loading="lazy" decoding="async"></span>
-<span class="project-logo"><img src="media/logos/bitget.png" alt="Bitget" loading="lazy" decoding="async"></span>
-<span class="project-logo"><img src="media/logos/ourbit.png" alt="Ourbit" loading="lazy" decoding="async"></span>
-<span class="project-logo project-logo-light"><img src="media/logos/ritual.svg" alt="Ritual" loading="lazy" decoding="async"></span>
-<span class="project-logo project-logo-light"><img src="media/logos/espresso.svg" alt="Espresso Systems" loading="lazy" decoding="async"></span>
-<span class="project-logo"><img src="media/logos/ego-dao.png" alt="EGO DAO" loading="lazy" decoding="async"></span>
-<span class="project-logo"><img src="media/logos/showdown.webp" alt="Showdown" loading="lazy" decoding="async"></span></div><div aria-hidden="true"><span class="project-logo"><img src="media/logos/zerion.svg" alt="Zerion" loading="lazy" decoding="async"></span>
-<span class="project-logo"><img src="media/logos/portaldot.png" alt="Portaldot" loading="lazy" decoding="async"></span>
-<span class="project-logo"><img src="media/logos/bitget.png" alt="Bitget" loading="lazy" decoding="async"></span>
-<span class="project-logo"><img src="media/logos/ourbit.png" alt="Ourbit" loading="lazy" decoding="async"></span>
-<span class="project-logo project-logo-light"><img src="media/logos/ritual.svg" alt="Ritual" loading="lazy" decoding="async"></span>
-<span class="project-logo project-logo-light"><img src="media/logos/espresso.svg" alt="Espresso Systems" loading="lazy" decoding="async"></span>
-<span class="project-logo"><img src="media/logos/ego-dao.png" alt="EGO DAO" loading="lazy" decoding="async"></span>
-<span class="project-logo"><img src="media/logos/showdown.webp" alt="Showdown" loading="lazy" decoding="async"></span></div></div></section>
+<div class="ecosystem-heading">
+  <h3 class="label">Ecosystems I’ve worked with</h3>
+</div>
+<div id="ecosystem-logos" class="marquee" role="group" aria-label="Project logos. Focus here to pause scrolling." tabindex="0">
+  <div class="logo-track"><span class="project-logo project-logo-wordmark"><img src="media/logos/zerion.svg" alt="Zerion" decoding="async"></span>
+<span class="project-logo project-logo-symbol"><img src="media/logos/portaldot.png" alt="" decoding="async"><span>Portaldot</span></span>
+<span class="project-logo project-logo-wordmark"><img src="media/logos/bitget.png" alt="Bitget" decoding="async"></span>
+<span class="project-logo project-logo-symbol"><img src="media/logos/ourbit.png" alt="" decoding="async"><span>Ourbit</span></span>
+<span class="project-logo project-logo-light-wordmark"><img src="media/logos/ritual.svg" alt="Ritual" decoding="async"></span>
+<span class="project-logo project-logo-light-wordmark"><img src="media/logos/espresso.svg" alt="Espresso Systems" decoding="async"></span>
+<span class="project-logo project-logo-symbol"><img src="media/logos/ego-dao.png" alt="" decoding="async"><span>EGO DAO</span></span>
+<span class="project-logo project-logo-wordmark"><img src="media/logos/showdown.webp" alt="Showdown" decoding="async"></span></div>
+  <div class="logo-track" aria-hidden="true"><span class="project-logo project-logo-wordmark"><img src="media/logos/zerion.svg" alt="Zerion" decoding="async"></span>
+<span class="project-logo project-logo-symbol"><img src="media/logos/portaldot.png" alt="" decoding="async"><span>Portaldot</span></span>
+<span class="project-logo project-logo-wordmark"><img src="media/logos/bitget.png" alt="Bitget" decoding="async"></span>
+<span class="project-logo project-logo-symbol"><img src="media/logos/ourbit.png" alt="" decoding="async"><span>Ourbit</span></span>
+<span class="project-logo project-logo-light-wordmark"><img src="media/logos/ritual.svg" alt="Ritual" decoding="async"></span>
+<span class="project-logo project-logo-light-wordmark"><img src="media/logos/espresso.svg" alt="Espresso Systems" decoding="async"></span>
+<span class="project-logo project-logo-symbol"><img src="media/logos/ego-dao.png" alt="" decoding="async"><span>EGO DAO</span></span>
+<span class="project-logo project-logo-wordmark"><img src="media/logos/showdown.webp" alt="Showdown" decoding="async"></span></div>
+</div></section>
 <section id="work">
 <div class="market-intro">
   <div>
@@ -59,8 +70,8 @@
 </div>
 <h3 class="work-studies">Case studies</h3>
 <div class="grid">
-<article class="card"><img src="media/0-sm.webp" loading="lazy" alt="Ritual meetup in Da Nang"><div><small>Ritual / Community</small><h3>Taking onchain AI offline</h3><p>I wanted Vietnamese readers to have a place to ask questions about AI infrastructure. I hosted meetups in three cities and handled logistics, content and follow-up for the Da Nang event.</p><a href="#events">Explore the meetups ↓</a></div></article>
-<article class="card"><img src="media/web3-da-nang-meetup.webp" loading="lazy" alt="Participants at the Web3 Da Nang Meetup"><div><small>Event host · June 6, 2026</small><h3>Web3 Da Nang Meetup</h3><p>I hosted a meetup at Kashi Garden Coffee where Web3 participants from across Vietnam shared perspectives on community building, product development, AI and airdrops.</p><a href="https://x.com/SaintLee04/status/2063203987982282946">Read the event recap ↗</a></div></article>
+<article class="card" data-scroll-depth><figure class="case-image"><img src="media/0-sm.webp" loading="lazy" alt="Ritual meetup in Da Nang"></figure><div><small>Ritual / Community</small><h3>Taking onchain AI offline</h3><p>I wanted Vietnamese readers to have a place to ask questions about AI infrastructure. I hosted meetups in three cities and handled logistics, content and follow-up for the Da Nang event.</p><a href="#events">Explore the meetups ↓</a></div></article>
+<article class="card" data-scroll-depth><figure class="case-image"><img src="media/web3-da-nang-meetup.webp" loading="lazy" alt="Participants at the Web3 Da Nang Meetup"></figure><div><small>Event host · June 6, 2026</small><h3>Web3 Da Nang Meetup</h3><p>I hosted a meetup at Kashi Garden Coffee where Web3 participants from across Vietnam shared perspectives on community building, product development, AI and airdrops.</p><a href="https://x.com/SaintLee04/status/2063203987982282946">Read the event recap ↗</a></div></article>
 </div></section>
 <section id="experience"><small>2021 — Present</small><h2>Experience</h2><div class="timeline"><article><small>Current</small><div><h3>Zerion & Portaldot</h3><b>Ambassador</b><p>I write onboarding guides for the Zerion all-in-one wallet and explain how to track an onchain portfolio. I also represent Portaldot, a Layer 1 blockchain.</p></div></article><article><small>2026</small><div><h3>Bitget & Ourbit</h3><b>Ambassador</b><p>I represented both exchanges as an ambassador. I also competed with Trade4Fun Team at Bitget UEX GAT.</p></div></article><article><small>2025 – 2026</small><div><h3>Ritual</h3><b>Ambassador & event host</b><p>I covered onchain AI and inference for Vietnamese readers and hosted meetups in Da Nang, Nha Trang and Ho Chi Minh City.</p></div></article><article><small>From 2025</small><div><h3>Egodao</h3><b>Community manager</b><p>I ran community discussions, answered questions and brought member feedback to the team.</p></div></article><article><small>From 2024</small><div><h3>Espresso Systems & Showdown TCG</h3><b>Caffeinated Creator & ambassador</b><p>I wrote about shared sequencing and rollups for Espresso. For Showdown, I promoted tournaments and helped new players get started.</p></div></article><article><small>Since 2023</small><div><h3>Independent</h3><b>Freelance Web3 content creator</b><p>I publish protocol breakdowns, conference recaps and research threads on X.</p></div></article><article><small>2022 – 2023</small><div><h3>Mind Ventures, 4EHUB & Metaspace</h3><b>Community manager & researcher</b><p>I wrote research reports, managed community channels and created ambassador content.</p></div></article><article><small>2021 – 2022</small><div><h3>CoinF, Dfinity Vietnam & The Parallel</h3><b>Community manager</b><p>I researched the ICP ecosystem, planned social content and moderated community channels.</p></div></article></div>
 <h3>Focus &amp; skills</h3><p>Onchain AI and agents, DeFi strategy, tokenomics, robotics and decentralized infrastructure.</p>
